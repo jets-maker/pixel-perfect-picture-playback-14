@@ -8,7 +8,7 @@ import { useAppData } from "@/services/storage";
 import type { DigitalBadge } from "@/types";
 
 export const Route = createFileRoute("/verify")({
-  validateSearch: (s: Record<string, unknown>): { code?: string } => (typeof s.code === "string" ? { code: s.code } : {}),
+  validateSearch: (s: Record<string, unknown>): { code?: string } => (typeof s["code"] === "string" ? { code: s["code"] } : {}),
   head: () => ({
     meta: [
       { title: "Verifikasi Badge — LearnToEarn" },

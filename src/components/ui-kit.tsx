@@ -31,7 +31,7 @@ export function Button({ variant = "primary", size = "md", className, ...props }
 export const buttonClass = (variant: Variant = "primary", extra = "") =>
   cn("inline-flex h-10 items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium transition-colors", variants[variant], extra);
 
-export function Card({ className, children }: { className?: string; children: ReactNode }) {
+export function Card({ className, children }: { className?: string | undefined; children: ReactNode }) {
   return <div className={cn("rounded-xl border bg-card p-5 text-card-foreground shadow-soft", className)}>{children}</div>;
 }
 
@@ -43,7 +43,7 @@ const tones: Record<Tone, string> = {
   info: "bg-primary/10 text-primary border-primary/30",
   neutral: "bg-muted text-muted-foreground border-border",
 };
-export function Pill({ tone = "neutral", children, className }: { tone?: Tone; children: ReactNode; className?: string }) {
+export function Pill({ tone = "neutral", children, className }: { tone?: Tone; children: ReactNode; className?: string | undefined }) {
   return <span className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-medium", tones[tone], className)}>{children}</span>;
 }
 
@@ -54,7 +54,7 @@ export function statusTone(s: string): Tone {
   return "neutral";
 }
 
-export function SimLabel({ className }: { className?: string }) {
+export function SimLabel({ className }: { className?: string | undefined }) {
   return (
     <Pill tone="warning" className={className}>
       <FlaskConical className="h-3 w-3" /> SIMULASI — Belum terhubung ke blockchain
@@ -62,7 +62,7 @@ export function SimLabel({ className }: { className?: string }) {
   );
 }
 
-export function Progress({ value, className }: { value: number; className?: string }) {
+export function Progress({ value, className }: { value: number; className?: string | undefined }) {
   return (
     <div className={cn("h-2 w-full overflow-hidden rounded-full bg-muted", className)} role="progressbar" aria-valuenow={value} aria-valuemin={0} aria-valuemax={100}>
       <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${Math.min(100, Math.max(0, value))}%` }} />
@@ -99,7 +99,7 @@ export const Input = (p: InputHTMLAttributes<HTMLInputElement>) => <input {...p}
 export const Textarea = (p: TextareaHTMLAttributes<HTMLTextAreaElement>) => <textarea {...p} className={cn(inputCls, p.className)} />;
 export const Select = (p: SelectHTMLAttributes<HTMLSelectElement>) => <select {...p} className={cn(inputCls, "h-10", p.className)} />;
 
-export function Field({ label, htmlFor, error, children }: { label: string; htmlFor: string; error?: string; children: ReactNode }) {
+export function Field({ label, htmlFor, error, children }: { label: string; htmlFor: string; error?: string | undefined; children: ReactNode }) {
   return (
     <div className="space-y-1.5">
       <label htmlFor={htmlFor} className="text-sm font-medium">{label}</label>
