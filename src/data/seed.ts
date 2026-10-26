@@ -164,8 +164,8 @@ const S = "u-student-1";
 
 export function createSeedData(): AppData {
   const modules = structuredClone(MODULES);
-  const m1 = modules[0];
-  const m2 = modules[1];
+  const m1 = modules[0]!;
+  const m2 = modules[1]!;
   return {
     version: 1,
     users: USERS,

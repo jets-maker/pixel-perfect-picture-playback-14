@@ -27,11 +27,11 @@ function QuizPage() {
   if (lessonProgress(data, userId, mod).percent < 100)
     return <EmptyState title="Materi belum selesai" description="Tandai semua bagian materi selesai sebelum memulai kuis." action={<Link to="/student/modules/$moduleId" params={{ moduleId }} className="text-primary underline">Buka materi</Link>} />;
 
-  const q = questions[idx];
+  const q = questions[idx]!;
   const answered = answers.filter((a) => a !== null).length;
 
   const submit = () => {
-    if (answers.some((a) => a === null)) return toast.error("Masih ada pertanyaan yang belum dijawab.");
+    if (answers.some((a) => a === null)) { toast.error("Masih ada pertanyaan yang belum dijawab."); return; }
     actions.submitQuiz(userId, mod.id, questions, answers as number[]);
     navigate({ to: "/student/modules/$moduleId/result", params: { moduleId: mod.id } });
   };
