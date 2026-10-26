@@ -10,11 +10,26 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as InstructorRouteImport } from './routes/instructor'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as StudentRouteImport } from './routes/student'
+import { Route as VerifyRouteImport } from './routes/verify'
+import { Route as StudentBadgesRouteImport } from './routes/student.badges'
+import { Route as StudentDashboardRouteImport } from './routes/student.dashboard'
+import { Route as StudentRewardsRouteImport } from './routes/student.rewards'
+import { Route as StudentModulesIndexRouteImport } from './routes/student.modules.index'
+import { Route as StudentModulesModuleIdIndexRouteImport } from './routes/student.modules.$moduleId.index'
+import { Route as StudentModulesModuleIdQuizRouteImport } from './routes/student.modules.$moduleId.quiz'
+import { Route as StudentModulesModuleIdResultRouteImport } from './routes/student.modules.$moduleId.result'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InstructorRoute = InstructorRouteImport.update({
+  id: '/instructor',
+  path: '/instructor',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -22,31 +37,149 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StudentRoute = StudentRouteImport.update({
+  id: '/student',
+  path: '/student',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VerifyRoute = VerifyRouteImport.update({
+  id: '/verify',
+  path: '/verify',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudentBadgesRoute = StudentBadgesRouteImport.update({
+  id: '/badges',
+  path: '/badges',
+  getParentRoute: () => StudentRoute,
+} as any)
+const StudentDashboardRoute = StudentDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => StudentRoute,
+} as any)
+const StudentRewardsRoute = StudentRewardsRouteImport.update({
+  id: '/rewards',
+  path: '/rewards',
+  getParentRoute: () => StudentRoute,
+} as any)
+const StudentModulesIndexRoute = StudentModulesIndexRouteImport.update({
+  id: '/modules/',
+  path: '/modules/',
+  getParentRoute: () => StudentRoute,
+} as any)
+const StudentModulesModuleIdIndexRoute =
+  StudentModulesModuleIdIndexRouteImport.update({
+    id: '/modules/$moduleId/',
+    path: '/modules/$moduleId/',
+    getParentRoute: () => StudentRoute,
+  } as any)
+const StudentModulesModuleIdQuizRoute =
+  StudentModulesModuleIdQuizRouteImport.update({
+    id: '/modules/$moduleId/quiz',
+    path: '/modules/$moduleId/quiz',
+    getParentRoute: () => StudentRoute,
+  } as any)
+const StudentModulesModuleIdResultRoute =
+  StudentModulesModuleIdResultRouteImport.update({
+    id: '/modules/$moduleId/result',
+    path: '/modules/$moduleId/result',
+    getParentRoute: () => StudentRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/instructor': typeof InstructorRoute
   '/login': typeof LoginRoute
+  '/student': typeof StudentRouteWithChildren
+  '/verify': typeof VerifyRoute
+  '/student/badges': typeof StudentBadgesRoute
+  '/student/dashboard': typeof StudentDashboardRoute
+  '/student/rewards': typeof StudentRewardsRoute
+  '/student/modules/': typeof StudentModulesIndexRoute
+  '/student/modules/$moduleId/quiz': typeof StudentModulesModuleIdQuizRoute
+  '/student/modules/$moduleId/result': typeof StudentModulesModuleIdResultRoute
+  '/student/modules/$moduleId/': typeof StudentModulesModuleIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/instructor': typeof InstructorRoute
   '/login': typeof LoginRoute
+  '/student': typeof StudentRouteWithChildren
+  '/verify': typeof VerifyRoute
+  '/student/badges': typeof StudentBadgesRoute
+  '/student/dashboard': typeof StudentDashboardRoute
+  '/student/rewards': typeof StudentRewardsRoute
+  '/student/modules': typeof StudentModulesIndexRoute
+  '/student/modules/$moduleId/quiz': typeof StudentModulesModuleIdQuizRoute
+  '/student/modules/$moduleId/result': typeof StudentModulesModuleIdResultRoute
+  '/student/modules/$moduleId': typeof StudentModulesModuleIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/instructor': typeof InstructorRoute
   '/login': typeof LoginRoute
+  '/student': typeof StudentRouteWithChildren
+  '/verify': typeof VerifyRoute
+  '/student/badges': typeof StudentBadgesRoute
+  '/student/dashboard': typeof StudentDashboardRoute
+  '/student/rewards': typeof StudentRewardsRoute
+  '/student/modules/': typeof StudentModulesIndexRoute
+  '/student/modules/$moduleId/quiz': typeof StudentModulesModuleIdQuizRoute
+  '/student/modules/$moduleId/result': typeof StudentModulesModuleIdResultRoute
+  '/student/modules/$moduleId/': typeof StudentModulesModuleIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login'
+  fullPaths:
+    | '/'
+    | '/instructor'
+    | '/login'
+    | '/student'
+    | '/verify'
+    | '/student/badges'
+    | '/student/dashboard'
+    | '/student/rewards'
+    | '/student/modules/'
+    | '/student/modules/$moduleId/quiz'
+    | '/student/modules/$moduleId/result'
+    | '/student/modules/$moduleId/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/login'
-  id: '__root__' | '/' | '/login'
+  to:
+    | '/'
+    | '/instructor'
+    | '/login'
+    | '/student'
+    | '/verify'
+    | '/student/badges'
+    | '/student/dashboard'
+    | '/student/rewards'
+    | '/student/modules'
+    | '/student/modules/$moduleId/quiz'
+    | '/student/modules/$moduleId/result'
+    | '/student/modules/$moduleId'
+  id:
+    | '__root__'
+    | '/'
+    | '/instructor'
+    | '/login'
+    | '/student'
+    | '/verify'
+    | '/student/badges'
+    | '/student/dashboard'
+    | '/student/rewards'
+    | '/student/modules/'
+    | '/student/modules/$moduleId/quiz'
+    | '/student/modules/$moduleId/result'
+    | '/student/modules/$moduleId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  InstructorRoute: typeof InstructorRoute
   LoginRoute: typeof LoginRoute
+  StudentRoute: typeof StudentRouteWithChildren
+  VerifyRoute: typeof VerifyRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,6 +191,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/instructor': {
+      id: '/instructor'
+      path: '/instructor'
+      fullPath: '/instructor'
+      preLoaderRoute: typeof InstructorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/login': {
       id: '/login'
       path: '/login'
@@ -65,12 +205,101 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/student': {
+      id: '/student'
+      path: '/student'
+      fullPath: '/student'
+      preLoaderRoute: typeof StudentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/verify': {
+      id: '/verify'
+      path: '/verify'
+      fullPath: '/verify'
+      preLoaderRoute: typeof VerifyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/student/badges': {
+      id: '/student/badges'
+      path: '/badges'
+      fullPath: '/student/badges'
+      preLoaderRoute: typeof StudentBadgesRouteImport
+      parentRoute: typeof StudentRoute
+    }
+    '/student/dashboard': {
+      id: '/student/dashboard'
+      path: '/dashboard'
+      fullPath: '/student/dashboard'
+      preLoaderRoute: typeof StudentDashboardRouteImport
+      parentRoute: typeof StudentRoute
+    }
+    '/student/rewards': {
+      id: '/student/rewards'
+      path: '/rewards'
+      fullPath: '/student/rewards'
+      preLoaderRoute: typeof StudentRewardsRouteImport
+      parentRoute: typeof StudentRoute
+    }
+    '/student/modules/': {
+      id: '/student/modules/'
+      path: '/modules'
+      fullPath: '/student/modules/'
+      preLoaderRoute: typeof StudentModulesIndexRouteImport
+      parentRoute: typeof StudentRoute
+    }
+    '/student/modules/$moduleId/': {
+      id: '/student/modules/$moduleId/'
+      path: '/modules/$moduleId'
+      fullPath: '/student/modules/$moduleId/'
+      preLoaderRoute: typeof StudentModulesModuleIdIndexRouteImport
+      parentRoute: typeof StudentRoute
+    }
+    '/student/modules/$moduleId/quiz': {
+      id: '/student/modules/$moduleId/quiz'
+      path: '/modules/$moduleId/quiz'
+      fullPath: '/student/modules/$moduleId/quiz'
+      preLoaderRoute: typeof StudentModulesModuleIdQuizRouteImport
+      parentRoute: typeof StudentRoute
+    }
+    '/student/modules/$moduleId/result': {
+      id: '/student/modules/$moduleId/result'
+      path: '/modules/$moduleId/result'
+      fullPath: '/student/modules/$moduleId/result'
+      preLoaderRoute: typeof StudentModulesModuleIdResultRouteImport
+      parentRoute: typeof StudentRoute
+    }
   }
 }
 
+interface StudentRouteChildren {
+  StudentBadgesRoute: typeof StudentBadgesRoute
+  StudentDashboardRoute: typeof StudentDashboardRoute
+  StudentRewardsRoute: typeof StudentRewardsRoute
+  StudentModulesIndexRoute: typeof StudentModulesIndexRoute
+  StudentModulesModuleIdQuizRoute: typeof StudentModulesModuleIdQuizRoute
+  StudentModulesModuleIdResultRoute: typeof StudentModulesModuleIdResultRoute
+  StudentModulesModuleIdIndexRoute: typeof StudentModulesModuleIdIndexRoute
+}
+
+const StudentRouteChildren: StudentRouteChildren = {
+  StudentBadgesRoute: StudentBadgesRoute,
+  StudentDashboardRoute: StudentDashboardRoute,
+  StudentRewardsRoute: StudentRewardsRoute,
+  StudentModulesIndexRoute: StudentModulesIndexRoute,
+  StudentModulesModuleIdQuizRoute: StudentModulesModuleIdQuizRoute,
+  StudentModulesModuleIdResultRoute: StudentModulesModuleIdResultRoute,
+  StudentModulesModuleIdIndexRoute: StudentModulesModuleIdIndexRoute,
+}
+
+const StudentRouteWithChildren =
+  StudentRoute._addFileChildren(StudentRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  InstructorRoute: InstructorRoute,
   LoginRoute: LoginRoute,
+  StudentRoute: StudentRouteWithChildren,
+  VerifyRoute: VerifyRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
