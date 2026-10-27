@@ -14,6 +14,7 @@ import { Route as InstructorRouteImport } from './routes/instructor'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as StudentRouteImport } from './routes/student'
 import { Route as VerifyRouteImport } from './routes/verify'
+import { Route as InstructorDashboardRouteImport } from './routes/instructor.dashboard'
 import { Route as StudentBadgesRouteImport } from './routes/student.badges'
 import { Route as StudentDashboardRouteImport } from './routes/student.dashboard'
 import { Route as StudentRewardsRouteImport } from './routes/student.rewards'
@@ -46,6 +47,11 @@ const VerifyRoute = VerifyRouteImport.update({
   id: '/verify',
   path: '/verify',
   getParentRoute: () => rootRouteImport,
+} as any)
+const InstructorDashboardRoute = InstructorDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => InstructorRoute,
 } as any)
 const StudentBadgesRoute = StudentBadgesRouteImport.update({
   id: '/badges',
@@ -88,10 +94,11 @@ const StudentModulesModuleIdResultRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/instructor': typeof InstructorRoute
+  '/instructor': typeof InstructorRouteWithChildren
   '/login': typeof LoginRoute
   '/student': typeof StudentRouteWithChildren
   '/verify': typeof VerifyRoute
+  '/instructor/dashboard': typeof InstructorDashboardRoute
   '/student/badges': typeof StudentBadgesRoute
   '/student/dashboard': typeof StudentDashboardRoute
   '/student/rewards': typeof StudentRewardsRoute
@@ -102,10 +109,11 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/instructor': typeof InstructorRoute
+  '/instructor': typeof InstructorRouteWithChildren
   '/login': typeof LoginRoute
   '/student': typeof StudentRouteWithChildren
   '/verify': typeof VerifyRoute
+  '/instructor/dashboard': typeof InstructorDashboardRoute
   '/student/badges': typeof StudentBadgesRoute
   '/student/dashboard': typeof StudentDashboardRoute
   '/student/rewards': typeof StudentRewardsRoute
@@ -117,10 +125,11 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/instructor': typeof InstructorRoute
+  '/instructor': typeof InstructorRouteWithChildren
   '/login': typeof LoginRoute
   '/student': typeof StudentRouteWithChildren
   '/verify': typeof VerifyRoute
+  '/instructor/dashboard': typeof InstructorDashboardRoute
   '/student/badges': typeof StudentBadgesRoute
   '/student/dashboard': typeof StudentDashboardRoute
   '/student/rewards': typeof StudentRewardsRoute
@@ -137,6 +146,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/student'
     | '/verify'
+    | '/instructor/dashboard'
     | '/student/badges'
     | '/student/dashboard'
     | '/student/rewards'
@@ -151,6 +161,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/student'
     | '/verify'
+    | '/instructor/dashboard'
     | '/student/badges'
     | '/student/dashboard'
     | '/student/rewards'
@@ -165,6 +176,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/student'
     | '/verify'
+    | '/instructor/dashboard'
     | '/student/badges'
     | '/student/dashboard'
     | '/student/rewards'
@@ -176,7 +188,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  InstructorRoute: typeof InstructorRoute
+  InstructorRoute: typeof InstructorRouteWithChildren
   LoginRoute: typeof LoginRoute
   StudentRoute: typeof StudentRouteWithChildren
   VerifyRoute: typeof VerifyRoute
@@ -218,6 +230,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/verify'
       preLoaderRoute: typeof VerifyRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/instructor/dashboard': {
+      id: '/instructor/dashboard'
+      path: '/dashboard'
+      fullPath: '/instructor/dashboard'
+      preLoaderRoute: typeof InstructorDashboardRouteImport
+      parentRoute: typeof InstructorRoute
     }
     '/student/badges': {
       id: '/student/badges'
@@ -271,6 +290,18 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface InstructorRouteChildren {
+  InstructorDashboardRoute: typeof InstructorDashboardRoute
+}
+
+const InstructorRouteChildren: InstructorRouteChildren = {
+  InstructorDashboardRoute: InstructorDashboardRoute,
+}
+
+const InstructorRouteWithChildren = InstructorRoute._addFileChildren(
+  InstructorRouteChildren,
+)
+
 interface StudentRouteChildren {
   StudentBadgesRoute: typeof StudentBadgesRoute
   StudentDashboardRoute: typeof StudentDashboardRoute
@@ -296,7 +327,7 @@ const StudentRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  InstructorRoute: InstructorRoute,
+  InstructorRoute: InstructorRouteWithChildren,
   LoginRoute: LoginRoute,
   StudentRoute: StudentRouteWithChildren,
   VerifyRoute: VerifyRoute,

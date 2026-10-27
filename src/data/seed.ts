@@ -3,7 +3,7 @@ import { makeBadge, makeClaim } from "@/services/learning";
 
 // Demo accounts only. These are NOT real credentials and frontend auth is NOT production-safe.
 export const DEMO_CREDENTIALS = {
-  student: { email: "student@learntoearn.demo", password: "Student123!", userId: "u-student-1" },
+  student: { email: "student@learntoearn.demo", password: "Student123", userId: "u-student-1" },
   instructor: { email: "instructor@learntoearn.demo", password: "Instructor123!", userId: "u-instructor-1" },
 } as const;
 

@@ -80,7 +80,7 @@ function LoginPage() {
         <div className="mt-6 flex gap-2 rounded-lg bg-muted p-3 text-xs text-muted-foreground">
           <Info className="h-4 w-4 shrink-0" />
           <p>
-            Akun dummy: student@learntoearn.demo / Student123! · instructor@learntoearn.demo / Instructor123!. Autentikasi ini hanya simulasi frontend, tidak aman untuk produksi.
+            Akun dummy: student@learntoearn.demo / Student123 · instructor@learntoearn.demo / Instructor123!. Autentikasi ini hanya simulasi frontend, tidak aman untuk produksi.
           </p>
         </div>
       </Card>
