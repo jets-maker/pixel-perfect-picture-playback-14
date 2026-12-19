@@ -1,0 +1,109 @@
+{
+  "documents": [
+    {
+      "id": "mod-01-l1",
+      "moduleId": "mod-01",
+      "moduleTitle": "Dasar-Dasar Blockchain",
+      "title": "Apa itu Blockchain?",
+      "content": "Blockchain adalah buku besar (ledger) digital yang disimpan secara terdistribusi di banyak node. Setiap node menyimpan salinan data yang sama sehingga tidak ada satu pihak yang memegang kendali penuh. Data dikelompokkan ke dalam blok yang disusun berurutan."
+    },
+    {
+      "id": "mod-01-l2",
+      "moduleId": "mod-01",
+      "moduleTitle": "Dasar-Dasar Blockchain",
+      "title": "Struktur Blok dan Rantai",
+      "content": "Setiap blok berisi daftar transaksi, timestamp, dan hash dari blok sebelumnya. Karena setiap blok merujuk hash blok sebelumnya, mengubah satu blok akan mengubah seluruh hash setelahnya. Inilah yang membuat blockchain bersifat tamper-evident."
+    },
+    {
+      "id": "mod-01-l3",
+      "moduleId": "mod-01",
+      "moduleTitle": "Dasar-Dasar Blockchain",
+      "title": "Mekanisme Konsensus",
+      "content": "Konsensus adalah cara node menyepakati blok baru. Proof of Work mengandalkan komputasi untuk memecahkan teka-teki, sedangkan Proof of Stake memilih validator berdasarkan aset yang dipertaruhkan. Konsensus mencegah pencatatan ganda tanpa otoritas pusat."
+    },
+    {
+      "id": "mod-02-l1",
+      "moduleId": "mod-02",
+      "moduleTitle": "Kriptografi dan Hash",
+      "title": "Fungsi Hash Kriptografis",
+      "content": "Fungsi hash seperti SHA-256 mengubah input berukuran apa pun menjadi output tetap. Sifat pentingnya: deterministik, sulit dibalik (preimage resistance), dan perubahan kecil pada input menghasilkan output yang sangat berbeda (avalanche effect)."
+    },
+    {
+      "id": "mod-02-l2",
+      "moduleId": "mod-02",
+      "moduleTitle": "Kriptografi dan Hash",
+      "title": "Kriptografi Kunci Publik",
+      "content": "Kriptografi asimetris menggunakan pasangan kunci: kunci publik boleh dibagikan, kunci privat wajib dirahasiakan. Data yang dienkripsi dengan kunci publik hanya dapat dibuka dengan kunci privat pasangannya."
+    },
+    {
+      "id": "mod-02-l3",
+      "moduleId": "mod-02",
+      "moduleTitle": "Kriptografi dan Hash",
+      "title": "Tanda Tangan Digital",
+      "content": "Tanda tangan digital dibuat dengan kunci privat dan diverifikasi dengan kunci publik. Ini membuktikan keaslian pengirim (autentikasi) dan bahwa pesan tidak diubah (integritas). Jangan pernah membagikan kunci privat atau seed phrase kepada siapa pun."
+    },
+    {
+      "id": "mod-03-l1",
+      "moduleId": "mod-03",
+      "moduleTitle": "Keamanan Data Digital",
+      "title": "Prinsip CIA Triad",
+      "content": "Keamanan informasi berpijak pada tiga prinsip: Confidentiality (kerahasiaan), Integrity (integritas), dan Availability (ketersediaan). Setiap kontrol keamanan bertujuan menjaga minimal satu dari ketiga prinsip ini."
+    },
+    {
+      "id": "mod-03-l2",
+      "moduleId": "mod-03",
+      "moduleTitle": "Keamanan Data Digital",
+      "title": "Ancaman Umum",
+      "content": "Ancaman yang sering terjadi meliputi phishing, malware, SQL injection, dan serangan brute force. Phishing memanfaatkan rekayasa sosial untuk mencuri kredensial, sehingga kewaspadaan pengguna sama pentingnya dengan kontrol teknis."
+    },
+    {
+      "id": "mod-03-l3",
+      "moduleId": "mod-03",
+      "moduleTitle": "Keamanan Data Digital",
+      "title": "Praktik Terbaik",
+      "content": "Gunakan password unik dan panjang, aktifkan autentikasi dua faktor, perbarui perangkat lunak, dan terapkan prinsip least privilege. Data pribadi tidak boleh disimpan di blockchain publik karena data di sana bersifat permanen."
+    },
+    {
+      "id": "mod-04-l1",
+      "moduleId": "mod-04",
+      "moduleTitle": "Smart Contract",
+      "title": "Konsep Smart Contract",
+      "content": "Smart contract adalah program yang berjalan di blockchain dan dieksekusi otomatis ketika kondisi terpenuhi. Contohnya: memberikan reward secara otomatis ketika mahasiswa lulus kuis, tanpa perantara."
+    },
+    {
+      "id": "mod-04-l2",
+      "moduleId": "mod-04",
+      "moduleTitle": "Smart Contract",
+      "title": "Status dan Event",
+      "content": "Smart contract menyimpan state (misalnya saldo atau daftar klaim) dan memancarkan event untuk dicatat. Mapping seperti claimed[user][module] dapat mencegah klaim ganda secara on-chain."
+    },
+    {
+      "id": "mod-04-l3",
+      "moduleId": "mod-04",
+      "moduleTitle": "Smart Contract",
+      "title": "Risiko Keamanan",
+      "content": "Kode smart contract yang sudah di-deploy sulit diubah. Kerentanan seperti reentrancy dan kontrol akses yang lemah dapat dieksploitasi. Karena itu audit dan pengujian menyeluruh wajib dilakukan sebelum deploy."
+    },
+    {
+      "id": "mod-05-l1",
+      "moduleId": "mod-05",
+      "moduleTitle": "Token dan Digital Badge",
+      "title": "Token Fungible",
+      "content": "Token fungible seperti standar ERC-20 bersifat setara satu sama lain, sehingga cocok untuk poin reward. Dalam penelitian ini token hanya berfungsi sebagai poin apresiasi, bukan aset yang diperjualbelikan."
+    },
+    {
+      "id": "mod-05-l2",
+      "moduleId": "mod-05",
+      "moduleTitle": "Token dan Digital Badge",
+      "title": "NFT dan Soulbound Token",
+      "content": "NFT (ERC-721) bersifat unik. Soulbound Token adalah konsep token yang tidak dapat dipindahtangankan, cocok untuk merepresentasikan sertifikat atau pencapaian pribadi."
+    },
+    {
+      "id": "mod-05-l3",
+      "moduleId": "mod-05",
+      "moduleTitle": "Token dan Digital Badge",
+      "title": "Verifikasi Kredensial",
+      "content": "Digital badge memiliki kode unik yang dapat diverifikasi publik. Dengan blockchain, pihak ketiga dapat memeriksa keaslian badge tanpa menghubungi penerbit, selama data pribadi tidak ikut dipublikasikan."
+    }
+  ]
+}

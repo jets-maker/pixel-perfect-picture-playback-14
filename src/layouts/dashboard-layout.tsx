@@ -1,11 +1,12 @@
 import { Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
-import { Award, BookOpen, Coins, GraduationCap, LayoutDashboard, ListChecks, LogOut, Menu, RotateCcw, ShieldCheck, X } from "lucide-react";
+import { Award, BookOpen, Bot, Coins, GraduationCap, LayoutDashboard, ListChecks, LogOut, Menu, RotateCcw, ShieldCheck, X } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import type { Role } from "@/types";
 import { actions, auth, useAppData, useSession } from "@/services/storage";
-import { Button, ConfirmDialog, SimLabel } from "@/components/ui-kit";
+import { Button, ConfirmDialog } from "@/components/ui-kit";
 import { cn } from "@/lib/utils";
+import { WalletButton } from "@/components/wallet-button";
 
 type NavItem = { to: string; label: string; icon: ReactNode };
 const NAV: Record<Role, NavItem[]> = {
@@ -14,6 +15,8 @@ const NAV: Record<Role, NavItem[]> = {
     { to: "/student/modules", label: "Modul Belajar", icon: <BookOpen className="h-4 w-4" /> },
     { to: "/student/rewards", label: "Token Reward", icon: <Coins className="h-4 w-4" /> },
     { to: "/student/badges", label: "Digital Badge", icon: <Award className="h-4 w-4" /> },
+    { to: "/verify", label: "Verifikasi Badge", icon: <ShieldCheck className="h-4 w-4" /> },
+    { to: "/student/ai", label: "AI Learning Assistant", icon: <Bot className="h-4 w-4" /> },
   ],
   instructor: [
     { to: "/instructor/dashboard", label: "Dashboard", icon: <LayoutDashboard className="h-4 w-4" /> },
@@ -61,9 +64,6 @@ export function DashboardLayout({ role }: { role: Role }) {
             {i.icon} {i.label}
           </Link>
         ))}
-        <Link to="/verify" className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-navy-foreground/80 hover:bg-navy-muted">
-          <ShieldCheck className="h-4 w-4" /> Verifikasi Badge
-        </Link>
       </nav>
       <div className="space-y-1 border-t border-navy-foreground/15 pt-3">
         <button onClick={() => setConfirmReset(true)} className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-navy-foreground/70 hover:bg-navy-muted">
@@ -90,8 +90,8 @@ export function DashboardLayout({ role }: { role: Role }) {
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </Button>
         <h1 className="flex-1 truncate font-display text-lg font-semibold">{title}</h1>
-        <SimLabel className="hidden md:inline-flex" />
         <div className="flex items-center gap-2">
+          <WalletButton />
           <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">
             {user?.name.split(" ").map((n) => n[0]).join("").slice(0, 2)}
           </div>

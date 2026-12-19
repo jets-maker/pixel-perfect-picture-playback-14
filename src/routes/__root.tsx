@@ -13,6 +13,7 @@ import { Toaster } from "sonner";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { WalletProvider } from "../solana/wallet-context";
 
 function NotFoundComponent() {
   return (
@@ -107,8 +108,10 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <Outlet />
-      <Toaster richColors position="top-right" />
+      <WalletProvider>
+        <Outlet />
+        <Toaster richColors position="top-right" />
+      </WalletProvider>
     </QueryClientProvider>
   );
 }

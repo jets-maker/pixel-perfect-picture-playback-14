@@ -15,9 +15,12 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as StudentRouteImport } from './routes/student'
 import { Route as VerifyRouteImport } from './routes/verify'
 import { Route as InstructorDashboardRouteImport } from './routes/instructor.dashboard'
+import { Route as InstructorQuizzesRouteImport } from './routes/instructor.quizzes'
+import { Route as StudentAiRouteImport } from './routes/student.ai'
 import { Route as StudentBadgesRouteImport } from './routes/student.badges'
 import { Route as StudentDashboardRouteImport } from './routes/student.dashboard'
 import { Route as StudentRewardsRouteImport } from './routes/student.rewards'
+import { Route as InstructorModulesIndexRouteImport } from './routes/instructor.modules.index'
 import { Route as StudentModulesIndexRouteImport } from './routes/student.modules.index'
 import { Route as StudentModulesModuleIdIndexRouteImport } from './routes/student.modules.$moduleId.index'
 import { Route as StudentModulesModuleIdQuizRouteImport } from './routes/student.modules.$moduleId.quiz'
@@ -53,6 +56,16 @@ const InstructorDashboardRoute = InstructorDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => InstructorRoute,
 } as any)
+const InstructorQuizzesRoute = InstructorQuizzesRouteImport.update({
+  id: '/quizzes',
+  path: '/quizzes',
+  getParentRoute: () => InstructorRoute,
+} as any)
+const StudentAiRoute = StudentAiRouteImport.update({
+  id: '/ai',
+  path: '/ai',
+  getParentRoute: () => StudentRoute,
+} as any)
 const StudentBadgesRoute = StudentBadgesRouteImport.update({
   id: '/badges',
   path: '/badges',
@@ -67,6 +80,11 @@ const StudentRewardsRoute = StudentRewardsRouteImport.update({
   id: '/rewards',
   path: '/rewards',
   getParentRoute: () => StudentRoute,
+} as any)
+const InstructorModulesIndexRoute = InstructorModulesIndexRouteImport.update({
+  id: '/modules/',
+  path: '/modules/',
+  getParentRoute: () => InstructorRoute,
 } as any)
 const StudentModulesIndexRoute = StudentModulesIndexRouteImport.update({
   id: '/modules/',
@@ -99,9 +117,12 @@ export interface FileRoutesByFullPath {
   '/student': typeof StudentRouteWithChildren
   '/verify': typeof VerifyRoute
   '/instructor/dashboard': typeof InstructorDashboardRoute
+  '/instructor/quizzes': typeof InstructorQuizzesRoute
+  '/student/ai': typeof StudentAiRoute
   '/student/badges': typeof StudentBadgesRoute
   '/student/dashboard': typeof StudentDashboardRoute
   '/student/rewards': typeof StudentRewardsRoute
+  '/instructor/modules/': typeof InstructorModulesIndexRoute
   '/student/modules/': typeof StudentModulesIndexRoute
   '/student/modules/$moduleId/quiz': typeof StudentModulesModuleIdQuizRoute
   '/student/modules/$moduleId/result': typeof StudentModulesModuleIdResultRoute
@@ -114,9 +135,12 @@ export interface FileRoutesByTo {
   '/student': typeof StudentRouteWithChildren
   '/verify': typeof VerifyRoute
   '/instructor/dashboard': typeof InstructorDashboardRoute
+  '/instructor/quizzes': typeof InstructorQuizzesRoute
+  '/student/ai': typeof StudentAiRoute
   '/student/badges': typeof StudentBadgesRoute
   '/student/dashboard': typeof StudentDashboardRoute
   '/student/rewards': typeof StudentRewardsRoute
+  '/instructor/modules': typeof InstructorModulesIndexRoute
   '/student/modules': typeof StudentModulesIndexRoute
   '/student/modules/$moduleId/quiz': typeof StudentModulesModuleIdQuizRoute
   '/student/modules/$moduleId/result': typeof StudentModulesModuleIdResultRoute
@@ -130,9 +154,12 @@ export interface FileRoutesById {
   '/student': typeof StudentRouteWithChildren
   '/verify': typeof VerifyRoute
   '/instructor/dashboard': typeof InstructorDashboardRoute
+  '/instructor/quizzes': typeof InstructorQuizzesRoute
+  '/student/ai': typeof StudentAiRoute
   '/student/badges': typeof StudentBadgesRoute
   '/student/dashboard': typeof StudentDashboardRoute
   '/student/rewards': typeof StudentRewardsRoute
+  '/instructor/modules/': typeof InstructorModulesIndexRoute
   '/student/modules/': typeof StudentModulesIndexRoute
   '/student/modules/$moduleId/quiz': typeof StudentModulesModuleIdQuizRoute
   '/student/modules/$moduleId/result': typeof StudentModulesModuleIdResultRoute
@@ -147,9 +174,12 @@ export interface FileRouteTypes {
     | '/student'
     | '/verify'
     | '/instructor/dashboard'
+    | '/instructor/quizzes'
+    | '/student/ai'
     | '/student/badges'
     | '/student/dashboard'
     | '/student/rewards'
+    | '/instructor/modules/'
     | '/student/modules/'
     | '/student/modules/$moduleId/quiz'
     | '/student/modules/$moduleId/result'
@@ -162,9 +192,12 @@ export interface FileRouteTypes {
     | '/student'
     | '/verify'
     | '/instructor/dashboard'
+    | '/instructor/quizzes'
+    | '/student/ai'
     | '/student/badges'
     | '/student/dashboard'
     | '/student/rewards'
+    | '/instructor/modules'
     | '/student/modules'
     | '/student/modules/$moduleId/quiz'
     | '/student/modules/$moduleId/result'
@@ -177,9 +210,12 @@ export interface FileRouteTypes {
     | '/student'
     | '/verify'
     | '/instructor/dashboard'
+    | '/instructor/quizzes'
+    | '/student/ai'
     | '/student/badges'
     | '/student/dashboard'
     | '/student/rewards'
+    | '/instructor/modules/'
     | '/student/modules/'
     | '/student/modules/$moduleId/quiz'
     | '/student/modules/$moduleId/result'
@@ -238,6 +274,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InstructorDashboardRouteImport
       parentRoute: typeof InstructorRoute
     }
+    '/instructor/quizzes': {
+      id: '/instructor/quizzes'
+      path: '/quizzes'
+      fullPath: '/instructor/quizzes'
+      preLoaderRoute: typeof InstructorQuizzesRouteImport
+      parentRoute: typeof InstructorRoute
+    }
+    '/student/ai': {
+      id: '/student/ai'
+      path: '/ai'
+      fullPath: '/student/ai'
+      preLoaderRoute: typeof StudentAiRouteImport
+      parentRoute: typeof StudentRoute
+    }
     '/student/badges': {
       id: '/student/badges'
       path: '/badges'
@@ -258,6 +308,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/student/rewards'
       preLoaderRoute: typeof StudentRewardsRouteImport
       parentRoute: typeof StudentRoute
+    }
+    '/instructor/modules/': {
+      id: '/instructor/modules/'
+      path: '/modules'
+      fullPath: '/instructor/modules/'
+      preLoaderRoute: typeof InstructorModulesIndexRouteImport
+      parentRoute: typeof InstructorRoute
     }
     '/student/modules/': {
       id: '/student/modules/'
@@ -292,10 +349,14 @@ declare module '@tanstack/react-router' {
 
 interface InstructorRouteChildren {
   InstructorDashboardRoute: typeof InstructorDashboardRoute
+  InstructorQuizzesRoute: typeof InstructorQuizzesRoute
+  InstructorModulesIndexRoute: typeof InstructorModulesIndexRoute
 }
 
 const InstructorRouteChildren: InstructorRouteChildren = {
   InstructorDashboardRoute: InstructorDashboardRoute,
+  InstructorQuizzesRoute: InstructorQuizzesRoute,
+  InstructorModulesIndexRoute: InstructorModulesIndexRoute,
 }
 
 const InstructorRouteWithChildren = InstructorRoute._addFileChildren(
@@ -303,6 +364,7 @@ const InstructorRouteWithChildren = InstructorRoute._addFileChildren(
 )
 
 interface StudentRouteChildren {
+  StudentAiRoute: typeof StudentAiRoute
   StudentBadgesRoute: typeof StudentBadgesRoute
   StudentDashboardRoute: typeof StudentDashboardRoute
   StudentRewardsRoute: typeof StudentRewardsRoute
@@ -313,6 +375,7 @@ interface StudentRouteChildren {
 }
 
 const StudentRouteChildren: StudentRouteChildren = {
+  StudentAiRoute: StudentAiRoute,
   StudentBadgesRoute: StudentBadgesRoute,
   StudentDashboardRoute: StudentDashboardRoute,
   StudentRewardsRoute: StudentRewardsRoute,
